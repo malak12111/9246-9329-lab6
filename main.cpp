@@ -4,6 +4,7 @@
 #include <iomanip>
 #include <string>
 #include <sstream>
+#include <iomanip>
 using namespace std;
 // Represents one process in our CPU scheduling simulation
 struct Process {
@@ -14,11 +15,87 @@ struct Process {
     int firstStart;     // First time the process gets the CPU
     int finish;         // Time when the process finishes
     int priority;       // Initial priority (used by Aging)
+    int initialPriority = 0;
 };
 struct Policy {
     int id;
     int parameter;
 };
+struct SimulationResult {
+    vector<Process> processes;
+    vector<string> timeline;
+};
+
+void displayStats(string policyName, SimulationResult result) {
+    int n = result.processes.size();
+    double totalTurnaround = 0;
+    double totalNormalizedTurnaround = 0;
+
+    cout << policyName << endl;
+
+    cout << "Process    |";
+    for (int i = 0; i < n; i++) 
+        cout << "  " << result.processes[i].name << "  |";
+    cout << endl;
+
+    cout << "Arrival    |";
+    for (int i = 0; i < n; i++) 
+        cout << "  " << result.processes[i].arrival << "  |";
+    cout << endl;
+
+    cout << "Service    |";
+    for (int i = 0; i < n; i++) 
+        cout << "  " << result.processes[i].service << "  |";
+    cout << " Mean|" << endl;
+
+    cout << "Finish     |";
+    for (int i = 0; i < n; i++) 
+        cout << "  " << result.processes[i].finish << "  |";
+    cout << "-----|" << endl;
+
+    cout << "Turnaround |";
+    for (int i = 0; i < n; i++) {
+        int turnaround = result.processes[i].finish- result.processes[i].arrival;
+        totalTurnaround += turnaround;
+        cout << "  " << turnaround << "  |";
+    }
+    printf("%.2f|\n", totalTurnaround / n);
+
+    cout << "NormTurn   |";
+    for (int i = 0; i < n; i++) {
+
+        int turnaround = result.processes[i].finish- result.processes[i].arrival;
+        double normalized = (double)turnaround/ result.processes[i].service;
+        totalNormalizedTurnaround += normalized;
+        printf("%.2f|", normalized);
+    }
+    printf("%.2f|\n", totalNormalizedTurnaround / n);
+}
+
+void displayTrace(string policyName, SimulationResult result,int lastInstant) {
+    int n = result.processes.size();
+    cout << policyName << "  ";
+    for (int t = 0; t <= lastInstant; t++) 
+        cout << t % 10 << " ";
+    cout << endl;
+
+    for (int i = 0; i < 48; i++) 
+        cout << "-";
+    cout << endl;
+
+    for (int i = 0; i < n; i++) {
+        cout << result.processes[i].name << "     ";
+        for (int y = 0; y < lastInstant; y++) 
+            cout << "|" << result.timeline[i][y];
+        cout << "|" << endl;
+    }
+
+    for (int i = 0; i < 48; i++)
+        cout << "-";
+    cout << endl;
+}
+
+
     int main() {
     string mode;
     string algorithmLine;
