@@ -1,21 +1,22 @@
 # CPU Scheduling Simulator – Lab 6
 
-## 1. Introduction
+a. Introduction
 
 This project implements a CPU Scheduling Simulator in C++. It simulates different CPU scheduling algorithms and displays either a visual timeline of process execution or scheduling statistics.
 
 The program supports the following scheduling algorithms:
 
-1. **FCFS (First Come First Serve):** Executes processes in the order they arrive.
-2. **RR (Round Robin):** Gives each process a fixed time quantum in a circular order.
-3. **SPN (Shortest Process Next):** Selects the ready process with the shortest service time. It is non-preemptive.
-4. **SRT (Shortest Remaining Time):** Selects the process with the shortest remaining service time.
-5. **HRRN (Highest Response Ratio Next):** Selects the ready process with the highest response ratio.
-6. **FB-1 (Feedback):** Uses multiple priority queues with a time quantum of 1.
-7. **FB-2i (Feedback):** Uses multiple priority queues with exponentially increasing time quanta.
-8. **Aging:** Increases the priorities of waiting processes to prevent starvation, while giving equal-priority processes round-robin service.
+1. FCFS (First Come First Serve): Executes processes in the order they arrive.
+2. RR (Round Robin): Gives each process a fixed time quantum in a circular order.
+3. SPN (Shortest Process Next): Selects the ready process with the shortest service time. It is non-preemptive.
+4. SRT (Shortest Remaining Time): Selects the process with the shortest remaining service time.
+5. HRRN (Highest Response Ratio Next): Selects the ready process with the highest response ratio.
+6. FB-1 (Feedback): Uses multiple priority queues with a time quantum of 1.
+7. FB-2i (Feedback): Uses multiple priority queues with exponentially increasing time quanta.
+8. Aging: Increases the priorities of waiting processes to prevent starvation, while giving equal-priority processes round-robin service.
 
-## 2. Requirements
+
+b. Requirements
 
 To compile and run the program, you need:
 
@@ -23,7 +24,7 @@ To compile and run the program, you need:
 - The source code file `main.cpp`.
 - The provided Makefile.
 
-## 3. Compilation
+c. Compilation
 
 Open a terminal in the project directory and run:
 
@@ -41,7 +42,7 @@ lab6: main.cpp
 ```
 
 
-## 4. Running the Program
+d. Running the Program
 
 The program reads input from standard input (stdin). You can provide an input file using input redirection.
 
