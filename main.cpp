@@ -4,7 +4,8 @@
 #include <iomanip>
 #include <string>
 #include <sstream>
-#include <iomanip>
+#include <deque>
+#include <algorithm>
 #include <cstdio>
 using namespace std;
 // Represents one process in our CPU scheduling simulation
@@ -543,7 +544,7 @@ void displayTrace(string policyName, const SimulationResult& result, int lastIns
         cout << t % 10 << " ";
     cout << endl;
 
-    for (int i = 0; i < 48; i++) 
+    for (int i = 0; i < 6 + 2 * (lastInstant + 1); i++)
         cout << "-";
     cout << endl;
 
@@ -554,7 +555,7 @@ void displayTrace(string policyName, const SimulationResult& result, int lastIns
         cout << "| " << endl;
     }
 
-    for (int i = 0; i < 48; i++)
+    for (int i = 0; i < 6 + 2 * (lastInstant + 1); i++)
         cout << "-";
     cout << endl<< endl;
 }
@@ -569,38 +570,6 @@ int main() {
     getline(cin, algorithmLine);// read scheduling algorithm
     cin >> lastInstant;// read last instant in simulation   
     cin >> processCount;//read number of processes
-
-    bool agging = false;
-
-    for (int i = 0; i < algorithmLine.length(); i++) 
-    if (algorithmLine[i] == '8') {
-        agging = true;
-        break;
-    }
-        // read descriptions of processes
-    for (int i = 0; i < processCount; i++) {
-        Process p;
-        char comma;
-        int thirdValue;
-        cin >> p.name >> comma >> p.arrival >> comma >> thirdValue;
-        if (agging) {
-            // For Aging, the third value is the initial priority
-            p.priority = thirdValue;
-            p.initialPriority = thirdValue;
-            p.service = 0;
-            p.remaining = 0;
-        }
-        else {
-            // For the other algorithms, it is the service time
-            p.service = thirdValue;
-            p.remaining = p.service;
-            p.priority = 0;
-            p.initialPriority = 0;
-        }
-        p.firstStart = -1;
-        p.finish = -1;
-        processes.push_back(p);
-    }
 
     vector<Policy> policies;
     string token = "";
@@ -629,6 +598,39 @@ int main() {
     else {token += algorithmLine[i];//add the current character to the token bec it's not a comma or the end of the line
         }
 } 
+
+   bool agging = false;
+
+    for (int i = 0; i < policies.size(); i++) {
+        if (policies[i].id == 8) {
+            agging = true;
+            break;
+        }
+    }
+        // read descriptions of processes
+    for (int i = 0; i < processCount; i++) {
+        Process p;
+        char comma;
+        int thirdValue;
+        cin >> p.name >> comma >> p.arrival >> comma >> thirdValue;
+        if (agging) {
+            // For Aging, the third value is the initial priority
+            p.priority = thirdValue;
+            p.initialPriority = thirdValue;
+            p.service = 0;
+            p.remaining = 0;
+        }
+        else {
+            // For the other algorithms, it is the service time
+            p.service = thirdValue;
+            p.remaining = p.service;
+            p.priority = 0;
+            p.initialPriority = 0;
+        }
+        p.firstStart = -1;
+        p.finish = -1;
+        processes.push_back(p);
+    }
 
 
 for (int i = 0; i < policies.size(); i++) {
